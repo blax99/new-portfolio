@@ -20,6 +20,7 @@
       --muted: #a4aaa2;
       --line: #343a35;
       --accent: #c5f277;
+      --accent-hover: #d3ff8b;
       --accent-dark: #19210e;
       --warm: #e6a987;
       --copy: #c8cdc5;
@@ -262,7 +263,7 @@
     }
     .button:hover { transform: translateY(-2px); }
     .button-primary { border-color: var(--accent); background: var(--accent); color: var(--accent-foreground); }
-    .button-primary:hover { background: #d3ff8b; }
+    .button-primary:hover { background: var(--accent-hover); }
     .button-secondary { background: var(--button-secondary-bg); }
     .button-secondary:hover { border-color: var(--muted); }
     .arrow { font-size: 1rem; line-height: 1; }
@@ -474,6 +475,7 @@
       --muted: #5e695d;
       --line: #d4dbd1;
       --accent: #496d24;
+      --accent-hover: #36581c;
       --accent-dark: #edf4e5;
       --warm: #82472d;
       --copy: #3a4439;
@@ -681,6 +683,17 @@
     const themeIcon = themeToggle.querySelector(".theme-icon");
     const themeColor = document.querySelector('meta[name="theme-color"]');
 
+    const applyTheme = (isLight) => {
+      document.documentElement.dataset.theme = isLight ? "light" : "dark";
+      themeToggle.setAttribute("aria-pressed", String(isLight));
+      themeToggle.setAttribute("aria-label", `Switch to ${isLight ? "dark" : "light"} mode`);
+      themeLabel.textContent = isLight ? "Dark" : "Light";
+      themeIcon.textContent = isLight ? "☾" : "☼";
+      themeColor.content = isLight ? "#f5f6f0" : "#111312";
+    };
+
+    applyTheme(localStorage.getItem("theme") === "light");
+
     navToggle.addEventListener("click", () => {
       const isExpanded = navToggle.getAttribute("aria-expanded") === "true";
       navToggle.setAttribute("aria-expanded", String(!isExpanded));
@@ -699,12 +712,8 @@
 
     themeToggle.addEventListener("click", () => {
       const isLight = document.documentElement.dataset.theme !== "light";
-      document.documentElement.dataset.theme = isLight ? "light" : "dark";
-      themeToggle.setAttribute("aria-pressed", String(isLight));
-      themeToggle.setAttribute("aria-label", `Switch to ${isLight ? "dark" : "light"} mode`);
-      themeLabel.textContent = isLight ? "Dark" : "Light";
-      themeIcon.textContent = isLight ? "☾" : "☼";
-      themeColor.content = isLight ? "#f5f6f0" : "#111312";
+      localStorage.setItem("theme", isLight ? "light" : "dark");
+      applyTheme(isLight);
     });
   </script>
 </body>
